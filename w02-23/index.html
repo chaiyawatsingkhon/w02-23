@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Pokemon List</title>
+
+<!-- TailwindCSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Alpine.js -->
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+</head>
+<body class="bg-gray-100 p-10">
+
+<div x-data="pokemonApp()" class="max-w-6xl mx-auto">
+
+<h1 class="text-3xl font-bold mb-6 text-center">Pokemon Information</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+
+<template x-for="poke in pokemons" :key="poke.name">
+<div class="bg-white rounded-xl shadow-lg p-4 hover:scale-105 transition">
+
+<img :src="poke.image" class="w-32 mx-auto mb-3">
+
+<h2 class="text-xl font-bold text-center" x-text="poke.name"></h2>
+
+<p class="text-center text-sm text-gray-500 mb-2" x-text="poke.type"></p>
+
+<p class="text-gray-700 text-sm text-center" x-text="poke.desc"></p>
+
+</div>
+</template>
+
+</div>
+
+</div>
+
+<script>
+function pokemonApp(){
+return{
+pokemons:[
+{
+name:"Snorlax",
+type:"Normal",
+desc:"โปเกมอนตัวใหญ่ ชอบกินและนอน",
+image:"https://img.pokemondb.net/artwork/snorlax.jpg"
+},
+{
+name:"Charizard",
+type:"Fire / Flying",
+desc:"มังกรไฟที่สามารถบินได้",
+image:"https://img.pokemondb.net/artwork/charizard.jpg"
+},
+{
+name:"Larvitar",
+type:"Rock / Ground",
+desc:"โปเกมอนหินที่พัฒนาเป็น Tyranitar",
+image:"https://img.pokemondb.net/artwork/larvitar.jpg"
+},
+{
+name:"Gengar",
+type:"Ghost / Poison",
+desc:"โปเกมอนผีที่ชอบซ่อนในเงา",
+image:"https://img.pokemondb.net/artwork/gengar.jpg"
+},
+{
+name:"Arceus",
+type:"Normal / Legendary",
+desc:"เทพผู้สร้างโลกโปเกมอน",
+image:"https://img.pokemondb.net/artwork/arceus.jpg"
+},
+{
+name:"Lugia",
+type:"Psychic / Flying",
+desc:"โปเกมอนในตำนานแห่งทะเล",
+image:"https://img.pokemondb.net/artwork/lugia.jpg"
+},
+{
+name:"Diglett",
+type:"Ground",
+desc:"โปเกมอนที่อยู่ใต้ดิน",
+image:"https://img.pokemondb.net/artwork/diglett.jpg"
+},
+{
+name:"Pikachu",
+type:"Electric",
+desc:"โปเกมอนสัญลักษณ์ของ Pokémon",
+image:"https://img.pokemondb.net/artwork/pikachu.jpg"
+}
+]
+}
+}
+</script>
+
+</body>
+</html>
